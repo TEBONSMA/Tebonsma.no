@@ -47,10 +47,12 @@ export interface EventDetails {
   organizers: FeedMember[]
   // Only on closed events, and only for members
   rsvp: Rsvp | null
+  // Auctions at auksjon.tebonsma.no that belong to the event, for members
+  auctions?: { id: string; title: string }[]
 }
 
 // Organizers are sent as member ids, and left out when only the author may change them
-export type EventInput = Omit<EventDetails, 'rsvp' | 'organizers'> & { organizers?: string[] }
+export type EventInput = Omit<EventDetails, 'rsvp' | 'organizers' | 'auctions'> & { organizers?: string[] }
 
 export interface Post {
   id: string

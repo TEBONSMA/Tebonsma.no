@@ -15,6 +15,7 @@ import {
   statusDotClass,
 } from '../../lib/events'
 import { errorMessage, type Answer, type EventDetails, type FeedMember, type Rsvp } from '../../lib/feed'
+import { auctionLink } from '../../lib/auksjon'
 import { tebbetEventLink } from '../../lib/tebbet'
 import { BUTTON_GHOST, ERROR_TEXT } from '../feed/styles'
 import AddToCalendar from './AddToCalendar'
@@ -197,6 +198,13 @@ const EventHeader = ({ postId, body, event, token, onChange }: EventHeaderProps)
           Spill på arrangementet på TebBet
         </a>
       )}
+
+      {token &&
+        event.auctions?.map(auction => (
+          <a key={auction.id} href={auctionLink(auction.id)} className="block text-sm font-medium text-teb-orange hover:underline">
+            Auksjon: {auction.title}
+          </a>
+        ))}
     </div>
   )
 }
