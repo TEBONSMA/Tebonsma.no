@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { useAuth } from '../auth/AuthContext'
-import { TEBBET_URL } from '../lib/tebbet'
 import AuthButton from './AuthButton'
 import AuthMenuItems from './AuthMenuItems'
 import NotificationBell from './feed/NotificationBell'
@@ -66,12 +65,6 @@ const Header = () => {
               </Link>
             )
           })}
-          {/* Members only, since betting needs a login */}
-          {user && (
-            <a href={TEBBET_URL} className="relative py-2 text-sm font-medium text-white/60 transition-colors hover:text-white">
-              TebBet
-            </a>
-          )}
         </nav>
 
         <div className="col-start-3 justify-self-end flex items-center gap-2 md:gap-3">
@@ -112,11 +105,6 @@ const Header = () => {
               </Link>
             )
           })}
-          {user && (
-            <a href={TEBBET_URL} className="py-2 text-sm font-medium text-white/60">
-              TebBet
-            </a>
-          )}
           <Link
             to="/contact"
             onClick={() => setIsMenuOpen(false)}
