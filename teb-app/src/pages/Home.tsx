@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Layout from '../components/Layout'
+import AppIcons from '../components/AppIcons'
 import Badge from '../components/Badge'
 import MediaBetweenText from '../components/fancy/blocks/media-between-text'
 import WallOfLove from '../components/WallOfLove'
@@ -72,6 +73,9 @@ const Home = () => {
           </Link>
         </div>
       </div>
+
+      {/* The other apps, for members */}
+      <AppIcons />
 
       {/* Latest posts from the members */}
       <FeedPreview />
